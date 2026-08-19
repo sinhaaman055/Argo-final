@@ -1,0 +1,45 @@
+# virtual environments
+argo_venv/
+venv/
+.venv/
+
+# downloaded data
+data_downloads/
+
+# python cache
+__pycache__/
+*.pyc
+
+# secrets
+.env
+
+# log files
+*.log
+download_log.json
+
+# data dumps / exports (large, regenerate via export_neon.py)
+*.sql
+
+# test cache
+.pytest_cache/
+
+# personal notes (kept on disk, not part of the repo)
+MY_SUMMARY.md
+
+# monitoring — large downloaded binaries & runtime data.
+# The configs, dashboards, provisioning, and scripts ARE tracked; these are not.
+monitoring/prometheus/
+monitoring/grafana/
+monitoring/grafana-data/
+monitoring/grafana-logs/
+monitoring/*.pid
+monitoring/.*.pid
+monitoring/.grafana_cloud_token
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

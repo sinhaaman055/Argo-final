@@ -1,0 +1,31 @@
+# Prometheus config for local monitoring of the deployed ARGO app.
+
+global:
+  scrape_interval: 5s        # read every target's /metrics once every 5 seconds
+
+rule_files:
+  - "alert.rules.yml"
+
+# Ship a copy of every sample to Grafana Cloud so history survives restarts.
+# Token lives in .grafana_cloud_token (gitignored).
+remote_write:
+  - url: https://prometheus-prod-43-prod-ap-south-1.grafana.net/api/prom/push
+    basic_auth:
+      username: "3390490"
+      password_file: .grafana_cloud_token
+
+scrape_configs:
+  # ARGO FastAPI app — PRODUCTION (Render, live Neon DB)
+  - job_name: "argo"
+    scheme: https                       # Render serves over HTTPS
+    scrape_interval: 15s                # gentler on the free tier
+    static_configs:
+      - targets: ["argo-rn2r.onrender.com"]   # /metrics on the deployed app
+    # To monitor the LOCAL app instead, comment the two lines above and use:
+    #   static_configs:
+    #     - targets: ["localhost:8000"]
+
+  # Prometheus also scrapes itself (handy sanity check that Prometheus is alive)
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
